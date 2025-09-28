@@ -37,7 +37,7 @@ def remove_collection(client, name):
 
 if __name__ == '__main__':
     conf = parse_conf("./conf/setting.json")
-    db_url = conf['db_url']
+    db_host = conf['db_host']
     db_port = conf['db_port']
     ollama_url = conf['ollama_url']
     embedding_model = conf['embedding_model']
@@ -61,17 +61,17 @@ if __name__ == '__main__':
                                     data=json.dumps(data)).json()['embeddings'][0]
     print(f"get - {input_embedding}")
 
-    client = chromadb.HttpClient(host=db_url, port=db_port)
+    client = chromadb.HttpClient(host=db_host, port=db_port)
     collection = create_or_get_collection(client, conf['collection_name'])
     print(collection.configuration)
 
-    collection.upsert(
-        ids=["test1"],
-        documents=[input],
-        embeddings=[input_embedding],
-        metadatas={"reason": reason}
-    )
-    print(collection.get(ids=['test1']))
+    # collection.upsert(
+    #     ids=["test1"],
+    #     documents=[input],
+    #     embeddings=[input_embedding],
+    #     metadatas={"reason": reason}
+    # )
+    # print(collection.get(ids=['test1']))
 
     another_input = "test"
     another_input_embedding = requests.post(ollama_url_embedding,
